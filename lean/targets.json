@@ -11,7 +11,7 @@
   "schema": "mathesis.paper-targets.v1",
   "targets": {
     "proposition": {
-      "kind": "written-result",
+      "kind": "open-question",
       "reading": {
         "en": {
           "statement": "Classify the integer initial pairs for which \\(C_1\\) and \\(C_2\\), respectively, are periodic as functions of the positive odd window length. For each of the two functions, periodicity means that a positive even integer \\(p\\) exists such that\n\\[\nC_e(k+p)=C_e(k)\\qquad\\text{for every positive odd integer }k.\n\\]\nThe periods may depend on the initial pair and on the exponent. Give necessary and sufficient conditions on the initial pair for each exponent. The Lean target states the classification that every integer pair satisfies each periodicity condition.",
@@ -31,9 +31,9 @@
         ],
         "locator": "Section Six, second subsection, Question Six dot Four, page fourteen.",
         "path": "README.md",
-        "prior_credit": "Mbirika and Spilker posed the seed classification and illustrated it in Example Six dot Three. They cite Guyer and Mbirika for the first-power endpoint formula and the alternating characteristic identity. The square endpoint formula is Mbirika and Spilker’s Theorem Three dot Eleven. These identities and the periodicity of the recurrence modulo an integer imply the classification. The all-zero initial pair gives constant zero for both exponents.",
-        "revision": "fe16941f909160a0008ea8c07cc3c511512dbe8a",
-        "sha256": "4596cfb0f20e43e6108792d2e28dfddca79bf4f78763d0ee1fb94522e043ccac"
+        "prior_credit": "Mbirika and Spilker posed the classification in Question Six dot Four and illustrated odd-length periodicity for one initial pair in Example Six dot Three. Their Theorem Three dot Eleven gives the square endpoint formula. They cite Guyer and Mbirika for the first-power endpoint formula on page one and for the alternating characteristic identity in Lemma Three dot Nine.",
+        "revision": "941ae7170ef23dd4ecb71e84cdac19ab4306065c",
+        "sha256": "9279c398d64b1fc0be547fe6690e531c8e81b938d5df197869e167ba36223f86"
       },
       "state": "preparing",
       "target_digest": "0bf87551b5b748281f255d121ddfdeaaa89635acba9f75d3c9c0e19841f41247"
