@@ -27,3 +27,23 @@ The portal freezes the statement below and registers the exact [Lean target](../
     C_e(k)=\gcd_{t\ge 0}\left(\sum_{i=1}^{k} G_{t+i}^{\,e}\right).
     \]
     The shift \(t\) runs over all nonnegative integers. The gcd is nonnegative, with value zero for an all-zero family of sums.
+
+## Source attribution
+
+Authors: aBa Mbirika, Jürgen Spilker
+
+Location: Section Six, second subsection, Question Six dot Four, page fourteen.
+
+Registration kind: `open-question`
+
+Mbirika and Spilker posed the classification in Question Six dot Four and illustrated odd-length periodicity for one initial pair in Example Six dot Three. Their Theorem Three dot Eleven gives the square endpoint formula. They cite Guyer and Mbirika for the first-power endpoint formula on page one and for the alternating characteristic identity in Lemma Three dot Nine.
+
+Previous manuscript commit: `fe16941f909160a0008ea8c07cc3c511512dbe8a`
+
+## 中文题面
+
+分别求出使 \(C_1\) 和 \(C_2\) 关于正奇数窗口长度呈周期变化的所有整数初值对。对这两个函数中的每一个，周期性指存在正偶数 \(p\)，使
+\[
+C_e(k+p)=C_e(k)\qquad\text{对每个正奇数 }k\text{ 成立。}
+\]
+周期可随初值对和指数而变。请分别给出两种周期性对初值的充要条件。Lean 目标陈述的分类结果是，每一对整数初值均满足这两种周期性。
