@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-044354-8D44-GibonacciFirstAndSecondPowerGcdPeriodicityAtOddLengths",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Classify the integer initial pairs for which \\(C_1\\) and \\(C_2\\), respectively, are periodic as functions of the positive odd window length. For each of the two functions, periodicity means that a positive even integer \\(p\\) exists such that\n\\[\nC_e(k+p)=C_e(k)\\qquad\\text{for every positive odd integer }k.\n\\]\nThe periods may depend on the initial pair and on the exponent. Give necessary and sufficient conditions on the initial pair for each exponent. The Lean target states the classification that every integer pair satisfies each periodicity condition.",
+          "title": "Periodicity of Gibonacci Window GCDs for Terms and Squares at Odd Lengths",
+          "value": "The classification determines exactly which signed integer seeds make the gcds of all shifted sums and squared-term sums periodic at odd lengths."
+        },
+        "zh": {
+          "statement": "分别求出使 \\(C_1\\) 和 \\(C_2\\) 关于正奇数窗口长度呈周期变化的所有整数初值对。对这两个函数中的每一个，周期性指存在正偶数 \\(p\\)，使\n\\[\nC_e(k+p)=C_e(k)\\qquad\\text{对每个正奇数 }k\\text{ 成立。}\n\\]\n周期可随初值对和指数而变。请分别给出两种周期性对初值的充要条件。Lean 目标陈述的分类结果是，每一对整数初值均满足这两种周期性。",
+          "title": "奇数长度广义斐波那契项和与平方和的最大公约数周期性",
+          "value": "这个分类确定了哪些带符号整数初值会使全体平移项和及平方和的最大公约数随奇数窗口长度周期变化。"
+        }
+      },
+      "source": {
+        "authors": [
+          "aBa Mbirika",
+          "Jürgen Spilker"
+        ],
+        "locator": "Section Six, second subsection, Question Six dot Four, page fourteen.",
+        "path": "README.md",
+        "prior_credit": "Mbirika and Spilker posed the seed classification and illustrated it in Example Six dot Three. They cite Guyer and Mbirika for the first-power endpoint formula and the alternating characteristic identity. The square endpoint formula is Mbirika and Spilker’s Theorem Three dot Eleven. These identities and the periodicity of the recurrence modulo an integer imply the classification. The all-zero initial pair gives constant zero for both exponents.",
+        "revision": "fe16941f909160a0008ea8c07cc3c511512dbe8a",
+        "sha256": "4596cfb0f20e43e6108792d2e28dfddca79bf4f78763d0ee1fb94522e043ccac"
+      },
+      "state": "preparing",
+      "target_digest": "0bf87551b5b748281f255d121ddfdeaaa89635acba9f75d3c9c0e19841f41247"
+    }
+  }
 }
