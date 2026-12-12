@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both negative and zero entries are permitted. Two zero initial values give the constant zero sequence.",
+      "clause": "integer-recurrence",
+      "conclusion": "The signed sequence determined by the two seeds supplies the terms of both window functions.",
+      "definitions": "The first and second vector entries are the sequence values at zero and one. The Fibonacci recurrence uses two unit coefficients for every subsequent term.",
+      "dependencies": "The solution operator for the integer Fibonacci recurrence fixes the initial vector and produces values at all natural indices.",
+      "hypotheses": "The source allows arbitrary integer seeds. Its coprimality conventions provide a reduction for computations with the general recurrence.",
+      "nonvacuity": "The initial vector defines a sequence for every seed pair, including the negative one and three used in the paper.",
+      "quantifiers": "The outer universal quantifiers range over two arbitrary integers. The recurrence solution is indexed by natural numbers.",
+      "scope_and_credit": "Definition Two dot One on page three of Mbirika and Spilker establishes the recurrence and the domain of its initial values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the window has the single term immediately following the shift. At shift zero that term begins at sequence index one.",
+      "clause": "shifted-power-windows",
+      "conclusion": "The first summed index is one greater than the shift and the last is the shift plus the window length. All such sums contribute to the gcd.",
+      "definitions": "The interval in the sum begins at one and ends at the window length. Each signed recurrence value is raised to the chosen power before summation.",
+      "dependencies": "The range operation gives the set of all window sums after taking magnitudes. Passing from a shifted family to its range preserves the common divisors.",
+      "hypotheses": "The two concrete calls use exponents one and two. The positive lengths in the question are enforced in the period predicate by oddness of a natural length.",
+      "nonvacuity": "The shift zero lies in the range and every shift gives a finite sum. Thus the gcd receives a value even for a constant sequence.",
+      "quantifiers": "For a fixed seed pair, exponent and length, the shift varies over every natural number and each window contains exactly the specified number of consecutive terms.",
+      "scope_and_credit": "The introduction defines the first power gcd on page one and the square gcd on page two. Question Six dot Four uses both of these functions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If all shifted sums vanish, the range consists of zero and its natural set gcd is zero.",
+      "clause": "gcd-convention",
+      "conclusion": "The natural gcd represents the nonnegative gcd of the original signed family.",
+      "definitions": "The signed window sum is computed before taking its magnitude. Taking magnitudes preserves the positive common divisors.",
+      "dependencies": "The signed summation, integer magnitude and Mathlib natural set gcd implement the infinite family gcd.",
+      "hypotheses": "A shifted sum may be negative or zero. The definition includes these sums without any extra hypothesis on the seeds.",
+      "nonvacuity": "Shift zero provides a member of the range in every case, including the pair with two zero initial values.",
+      "quantifiers": "For each fixed seed pair, exponent and length the set gcd ranges over the magnitudes of all shifted sums.",
+      "scope_and_credit": "The manuscript makes the sign convention explicit for the window gcds defined on pages one and two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The length one is included and the shifted length stays positive and odd. The explicit positivity condition rules out the zero step.",
+      "clause": "positive-even-period",
+      "conclusion": "Both sides of the equality use the same window gcd function and the same chosen period throughout the quantified lengths.",
+      "definitions": "Periodicity compares the function at an odd length and at the length obtained by adding a positive even period.",
+      "dependencies": "Natural addition and the Mathlib parity predicates express the period condition. The even period preserves the odd domain.",
+      "hypotheses": "The period is explicitly positive and even. Oddness of a natural length implies that the length is positive.",
+      "nonvacuity": "The predicate applies to the entire infinite progression of positive odd lengths, including its smallest length.",
+      "quantifiers": "For each fixed pair and function there is one period witness chosen before the universal quantifier over odd lengths.",
+      "scope_and_credit": "Example Six dot Three gives even periods six and thirty for the two functions at a single initial pair. Question Six dot Four asks for the initial conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pair with two zero entries remains in the classification and produces the constant zero gcd function.",
+      "clause": "first-power-classification",
+      "conclusion": "The implication from truth to periodicity requires a witness for every pair. The reverse implication is necessity of the unrestricted seed condition.",
+      "definitions": "The first power leaves each recurrence term unchanged before it contributes to its shifted window sum.",
+      "dependencies": "The clause uses the local window and period definitions. The first power endpoint formula credited to Guyer and Mbirika is contextual evidence.",
+      "hypotheses": "The seed condition on the right holds for every integer pair and the period condition ranges over positive odd lengths.",
+      "nonvacuity": "The biconditional requires an actual positive even witness for each pair, uniform over all positive odd lengths.",
+      "quantifiers": "Every integer seed pair is quantified. The first power period may depend on both initial values and is quantified inside this conjunct.",
+      "scope_and_credit": "The first power function is the first object of Question Six dot Four. The printed example addresses one pair of seeds.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pair with two zero entries produces constant zero square gcds. A square period may differ from a first power period.",
+      "clause": "square-classification",
+      "conclusion": "Truth implies periodicity of square gcds for every pair, and periodicity implies the unrestricted condition. This is the second required biconditional.",
+      "definitions": "The integer recurrence terms are squared before they are summed and the gcd is then taken over every shifted sum.",
+      "dependencies": "The second power uses the same recurrence and period predicate. Theorem Three dot Eleven supplies the square endpoint formula as context.",
+      "hypotheses": "The seed condition on the right is unrestricted and the odd natural lengths enforce positivity of the lengths.",
+      "nonvacuity": "The square period must work at every positive odd length, covering lengths beyond the explicit example.",
+      "quantifiers": "Every integer seed pair is quantified in the square classification. Its existential period is local to the second conjunct.",
+      "scope_and_credit": "The square function is the second object of Question Six dot Four. The higher power normalization of Question Six dot Two concerns seed scaling.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eae087a207dfd3930389f69a978e13bcf5a6068aecbd68764fdd6b0347caaedf",
+  "repository": "lean4human/L4H-20261212-044354-8D44-GibonacciFirstAndSecondPowerGcdPeriodicityAtOddLengths",
+  "reviewer_operation": "site-review-xg63B80CYyxj67OCYsu3avXGpNHCjXAdrSjjmnsFPBQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full statement is covered by the six clauses. The initial values and recurrence determine the signed sequence. The inclusive window limits and unbounded shift determine the two families of signed sums, and the gcd convention handles all-zero families. The positive even witness for each fixed power and seed pair works for every positive odd length. The two biconditionals encode both directions of the proposed complete classification for the two functions in the paper.",
+  "source_digest": "9279c398d64b1fc0be547fe6690e531c8e81b938d5df197869e167ba36223f86",
+  "target_id": "proposition"
+}

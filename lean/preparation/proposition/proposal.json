@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For \\(a,b\\in\\mathbb Z\\), let \\(G_0=a\\), \\(G_1=b\\), and \\(G_{n+2}=G_{n+1}+G_n\\) for all \\(n\\ge 0\\).",
+      "id": "integer-recurrence",
+      "lean_fragment": "∀ a b : ℤ,\n    let G : ℕ → ℤ := (Real.fibRec : LinearRecurrence ℤ).mkSol ![a, b]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For \\(e\\in\\{1,2\\}\\) and \\(k\\ge 1\\), set\n\\[\nC_e(k)=\\gcd_{t\\ge 0}\\left(\\sum_{i=1}^{k} G_{t+i}^{\\,e}\\right).\n\\]\nThe shift \\(t\\) runs over all nonnegative integers.",
+      "id": "shifted-power-windows",
+      "lean_fragment": "let windowGcd : ℕ → ℕ → ℕ := fun e k =>\n      Nat.setGcd (Set.range fun t : ℕ =>\n        (∑ i ∈ Finset.Icc 1 k, G (t + i) ^ e).natAbs)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The gcd is nonnegative, with value zero for an all-zero family of sums.",
+      "id": "gcd-convention",
+      "lean_fragment": "Nat.setGcd (Set.range fun t : ℕ =>\n        (∑ i ∈ Finset.Icc 1 k, G (t + i) ^ e).natAbs)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each of the two functions, periodicity means that a positive even integer \\(p\\) exists such that\n\\[\nC_e(k+p)=C_e(k)\\qquad\\text{for every positive odd integer }k.\n\\]\nThe periods may depend on the initial pair and on the exponent.",
+      "id": "positive-even-period",
+      "lean_fragment": "let periodicOnOddLengths : (ℕ → ℕ) → Prop := fun f =>\n      ∃ p : ℕ, 0 < p ∧ Even p ∧ ∀ k : ℕ, Odd k → f (k + p) = f k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give necessary and sufficient conditions on the initial pair for each exponent. The Lean target states the classification that every integer pair satisfies each periodicity condition.",
+      "id": "first-power-classification",
+      "lean_fragment": "(periodicOnOddLengths (windowGcd 1) ↔ True)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give necessary and sufficient conditions on the initial pair for each exponent. The Lean target states the classification that every integer pair satisfies each periodicity condition.",
+      "id": "square-classification",
+      "lean_fragment": "(periodicOnOddLengths (windowGcd 2) ↔ True)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-941ae7170ef23dd4ecb71e84cdac19ab4306065c",
+  "reading": {
+    "en": {
+      "contribution": "The formal proposition gives two seed classifications. Every integer pair is asserted to admit a positive even period for each greatest common divisor function over all positive odd lengths. Each function has its own existential period.",
+      "credit": "aBa Mbirika and Jürgen Spilker posed the classification in Question Six dot Four and illustrated it for one initial pair in Example Six dot Three. Their Theorem Three dot Eleven gives the square endpoint formula. They cite D. Guyer and aBa Mbirika for the first power endpoint formula and for the alternating characteristic identity.",
+      "motivation": "The greatest common divisors of the shifted window sums can vary with the length. Mbirika and Spilker ask which integer initial pairs make this variation periodic over the positive odd lengths for sums of terms and sums of squared terms.",
+      "statement": "Classify the integer initial pairs for which \\(C_1\\) and \\(C_2\\), respectively, are periodic as functions of the positive odd window length. For each of the two functions, periodicity means that a positive even integer \\(p\\) exists such that\n\\[\nC_e(k+p)=C_e(k)\\qquad\\text{for every positive odd integer }k.\n\\]\nThe periods may depend on the initial pair and on the exponent. Give necessary and sufficient conditions on the initial pair for each exponent. The Lean target states the classification that every integer pair satisfies each periodicity condition.",
+      "title": "Periodicity of Gibonacci Window GCDs for Terms and Squares at Odd Lengths"
+    },
+    "zh": {
+      "contribution": "形式化给出两项初值分类。每一对整数初值都使项和与平方和的最大公约数在所有正奇数长度上分别具有正偶数周期。两个指数各自量化周期。",
+      "credit": "aBa Mbirika 与 Jürgen Spilker 在问题六点四提出分类，并在例六点三给出一对初值的情形。平方和端点公式见两位作者的定理三点十一。他们将一阶幂端点公式及交替特征数恒等式分别归引于 D. Guyer 与 aBa Mbirika 的定理十五及引理三十四。",
+      "motivation": "全体平移窗口和的最大公约数可能随窗口长度变化。两位作者询问哪些整数初值可以使项和与平方和的最大公约数分别在所有正奇数长度上呈周期变化。",
+      "statement": "分别求出使 \\(C_1\\) 和 \\(C_2\\) 关于正奇数窗口长度呈周期变化的所有整数初值对。对这两个函数中的每一个，周期性指存在正偶数 \\(p\\)，使\n\\[\nC_e(k+p)=C_e(k)\\qquad\\text{对每个正奇数 }k\\text{ 成立。}\n\\]\n周期可随初值对和指数而变。请分别给出两种周期性对初值的充要条件。Lean 目标陈述的分类结果是，每一对整数初值均满足这两种周期性。",
+      "title": "奇数长度广义斐波那契项和与平方和的最大公约数周期性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-044354-8D44-GibonacciFirstAndSecondPowerGcdPeriodicityAtOddLengths",
+  "review_scope": {
+    "boundary_cases": "Length one and shift zero are included. Both zero initial values produce zero gcds for each exponent. Negative seed values are also included.",
+    "correspondence": {
+      "conclusion": "The two biconditionals give the proposed answer that all integer pairs satisfy each period condition.",
+      "correspondence": "The recurrence, inclusive windows, full shift range, gcd convention and period quantifier order correspond to the frozen manuscript.",
+      "definitions": "For each natural shift, the signed recurrence supplies all terms from the next index through the inclusive closing index. The selected powers are summed before taking the gcd across shifts.",
+      "hypotheses": "The initial values are arbitrary integers and the window lengths must be positive and odd. Each witness period is positive and even.",
+      "reviewer": "site-review-xg63B80CYyxj67OCYsu3avXGpNHCjXAdrSjjmnsFPBQ",
+      "scope": "Both powers named in Question Six dot Four are included. The cubic formula conjectures and higher power normalization concern separate questions.",
+      "source_statement": "Question Six dot Four asks which initial pairs make the greatest common divisors of shifted term sums and square sums periodic over odd lengths."
+    },
+    "dependencies": "The target imports Mathlib for recurrence solutions, interval sums, natural set gcds and parity. The literature results give context for the open classification in the fixed source version.",
+    "domains": "Initial values and sums are integers. The indices, shifts, exponents, lengths, periods and nonnegative gcd values are natural numbers.",
+    "nonvacuity": "Every pair defines both gcd functions, and for each one there must be a positive even witness working at all positive odd lengths simultaneously.",
+    "preparer": "site-publication-941ae7170ef23dd4ecb71e84cdac19ab4306065c",
+    "reviewer": "site-review-xg63B80CYyxj67OCYsu3avXGpNHCjXAdrSjjmnsFPBQ",
+    "source_sha256": "9279c398d64b1fc0be547fe6690e531c8e81b938d5df197869e167ba36223f86",
+    "target_digest": "0bf87551b5b748281f255d121ddfdeaaa89635acba9f75d3c9c0e19841f41247"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "aBa Mbirika",
+      "Jürgen Spilker"
+    ],
+    "locator": "Section Six, second subsection, Question Six dot Four, page fourteen.",
+    "path": "README.md",
+    "prior_credit": "Mbirika and Spilker posed the classification in Question Six dot Four and illustrated odd-length periodicity for one initial pair in Example Six dot Three. Their Theorem Three dot Eleven gives the square endpoint formula. They cite Guyer and Mbirika for the first-power endpoint formula on page one and for the alternating characteristic identity in Lemma Three dot Nine.",
+    "revision": "941ae7170ef23dd4ecb71e84cdac19ab4306065c",
+    "sha256": "9279c398d64b1fc0be547fe6690e531c8e81b938d5df197869e167ba36223f86"
+  },
+  "source_digest": "9279c398d64b1fc0be547fe6690e531c8e81b938d5df197869e167ba36223f86",
+  "sources": {
+    "README.md": {
+      "sha256": "9279c398d64b1fc0be547fe6690e531c8e81b938d5df197869e167ba36223f86"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ a b : ℤ,\n    let G : ℕ → ℤ := (Real.fibRec : LinearRecurrence ℤ).mkSol ![a, b]\n    let windowGcd : ℕ → ℕ → ℕ := fun e k =>\n      Nat.setGcd (Set.range fun t : ℕ =>\n        (∑ i ∈ Finset.Icc 1 k, G (t + i) ^ e).natAbs)\n    let periodicOnOddLengths : (ℕ → ℕ) → Prop := fun f =>\n      ∃ p : ℕ, 0 < p ∧ Even p ∧ ∀ k : ℕ, Odd k → f (k + p) = f k\n    (periodicOnOddLengths (windowGcd 1) ↔ True) ∧\n      (periodicOnOddLengths (windowGcd 2) ↔ True)\n",
+    "state": "preparing",
+    "target_digest": "0bf87551b5b748281f255d121ddfdeaaa89635acba9f75d3c9c0e19841f41247"
+  },
+  "target_id": "proposition"
+}
