@@ -24,6 +24,30 @@
           "value": "这个分类确定了哪些带符号整数初值会使全体平移项和及平方和的最大公约数随奇数窗口长度周期变化。"
         }
       },
+      "review": {
+        "boundary_cases": "Length one and shift zero are included. Both zero initial values produce zero gcds for each exponent. Negative seed values are also included.",
+        "correspondence": {
+          "conclusion": "The two biconditionals give the proposed answer that all integer pairs satisfy each period condition.",
+          "correspondence": "The recurrence, inclusive windows, full shift range, gcd convention and period quantifier order correspond to the frozen manuscript.",
+          "definitions": "For each natural shift, the signed recurrence supplies all terms from the next index through the inclusive closing index. The selected powers are summed before taking the gcd across shifts.",
+          "hypotheses": "The initial values are arbitrary integers and the window lengths must be positive and odd. Each witness period is positive and even.",
+          "reviewer": "site-review-xg63B80CYyxj67OCYsu3avXGpNHCjXAdrSjjmnsFPBQ",
+          "scope": "Both powers named in Question Six dot Four are included. The cubic formula conjectures and higher power normalization concern separate questions.",
+          "source_statement": "Question Six dot Four asks which initial pairs make the greatest common divisors of shifted term sums and square sums periodic over odd lengths."
+        },
+        "dependencies": "The target imports Mathlib for recurrence solutions, interval sums, natural set gcds and parity. The literature results give context for the open classification in the fixed source version.",
+        "domains": "Initial values and sums are integers. The indices, shifts, exponents, lengths, periods and nonnegative gcd values are natural numbers.",
+        "evidence": {
+          "audit_sha256": "e3fd637501deeab263d6dff3d86824cda9bb1829dfee7647a561a0039afaa6fc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eae087a207dfd3930389f69a978e13bcf5a6068aecbd68764fdd6b0347caaedf"
+        },
+        "nonvacuity": "Every pair defines both gcd functions, and for each one there must be a positive even witness working at all positive odd lengths simultaneously.",
+        "preparer": "site-publication-941ae7170ef23dd4ecb71e84cdac19ab4306065c",
+        "reviewer": "site-review-xg63B80CYyxj67OCYsu3avXGpNHCjXAdrSjjmnsFPBQ",
+        "source_sha256": "9279c398d64b1fc0be547fe6690e531c8e81b938d5df197869e167ba36223f86",
+        "target_digest": "0bf87551b5b748281f255d121ddfdeaaa89635acba9f75d3c9c0e19841f41247"
+      },
       "source": {
         "authors": [
           "aBa Mbirika",
@@ -35,7 +59,7 @@
         "revision": "941ae7170ef23dd4ecb71e84cdac19ab4306065c",
         "sha256": "9279c398d64b1fc0be547fe6690e531c8e81b938d5df197869e167ba36223f86"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0bf87551b5b748281f255d121ddfdeaaa89635acba9f75d3c9c0e19841f41247"
     }
   }
